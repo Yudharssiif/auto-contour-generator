@@ -17,7 +17,7 @@ from qgis.PyQt import uic
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtWidgets import QDialog, QColorDialog, QFileDialog, QMessageBox
-from qgis.core import QgsMapLayerProxyModel, QgsWkbTypes, QgsField
+from qgis.core import QgsMapLayerProxyModel, QgsWkbTypes, QgsField, QgsMapLayer
 from qgis.PyQt.QtCore import QVariant
 
 FORM_CLASS, _ = uic.loadUiType(
@@ -43,7 +43,7 @@ class AutoContourGeneratorDialog(QDialog, FORM_CLASS):
 
         # Only rasters and point vector layers are valid inputs.
         self.cmbInputLayer.setFilters(
-            QgsMapLayerProxyModel.RasterLayer | QgsMapLayerProxyModel.PointLayer
+            QgsMapLayerProxyModel.Filter.RasterLayer | QgsMapLayerProxyModel.Filter.PointLayer
         )
 
         # Field combo only lists numeric fields, and follows the layer combo.
@@ -70,8 +70,8 @@ class AutoContourGeneratorDialog(QDialog, FORM_CLASS):
         is_point = bool(
             layer is not None
             and hasattr(layer, "geometryType")
-            and layer.type() == layer.VectorLayer
-            and layer.geometryType() == QgsWkbTypes.PointGeometry
+            and layer.type() == QgsMapLayer.LayerType.VectorLayer
+            and layer.geometryType() == QgsWkbTypes.GeometryType.PointGeometry
         )
 
         for widget in (
@@ -145,8 +145,8 @@ class AutoContourGeneratorDialog(QDialog, FORM_CLASS):
             return "Please choose an input raster or point layer."
 
         is_point = (
-            layer.type() == layer.VectorLayer
-            and layer.geometryType() == QgsWkbTypes.PointGeometry
+            layer.type() == QgsMapLayer.LayerType.VectorLayer
+            and layer.geometryType() == QgsWkbTypes.GeometryType.PointGeometry
         )
         if is_point and self.cmbElevationField.currentField() == "":
             return "Please choose a numeric elevation field."
@@ -167,8 +167,8 @@ class AutoContourGeneratorDialog(QDialog, FORM_CLASS):
         """Collect all dialog values into a plain dict for the processing task."""
         layer = self.cmbInputLayer.currentLayer()
         is_point = (
-            layer.type() == layer.VectorLayer
-            and layer.geometryType() == QgsWkbTypes.PointGeometry
+            layer.type() == QgsMapLayer.LayerType.VectorLayer
+            and layer.geometryType() == QgsWkbTypes.GeometryType.PointGeometry
         )
 
         return {
@@ -230,4 +230,4 @@ class QgsFieldProxyModelNumericFilter:
 
     def __new__(cls):
         from qgis.core import QgsFieldProxyModel
-        return QgsFieldProxyModel.Numeric
+        return QgsFieldProxyModel.Filter.Numeric

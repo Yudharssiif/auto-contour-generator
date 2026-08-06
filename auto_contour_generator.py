@@ -75,10 +75,10 @@ LOG_TAG = "AutoContourGenerator"
 # "argument 1 has unexpected type 'str'" - that string-keyword form is
 # only accepted by QgsSymbolLayerUtils.decodePenStyle(), not this setter.)
 LINE_STYLE_MAP = {
-    "Solid Line": Qt.SolidLine,
-    "Dash Line": Qt.DashLine,
-    "Dot Line": Qt.DotLine,
-    "Dash Dot Line": Qt.DashDotLine,
+    "Solid Line": Qt.PenStyle.SolidLine,
+    "Dash Line": Qt.PenStyle.DashLine,
+    "Dot Line": Qt.PenStyle.DotLine,
+    "Dash Dot Line": Qt.PenStyle.DashDotLine,
 }
 
 
@@ -112,7 +112,7 @@ class ContourGenerationTask(QgsTask):
     """
 
     def __init__(self, settings, description="Generating contours"):
-        super().__init__(description, QgsTask.CanCancel)
+        super().__init__(description, QgsTask.Flag.CanCancel)
         self.settings = settings
         self.exception = None
         self.error_details = None
@@ -176,7 +176,7 @@ class ContourGenerationTask(QgsTask):
         except Exception as exc:  # noqa: BLE001 - surfaced to the user via finished()
             self.exception = exc
             self.error_details = traceback.format_exc()
-            QgsMessageLog.logMessage(self.error_details, LOG_TAG, level=Qgis.Critical)
+            QgsMessageLog.logMessage(self.error_details, LOG_TAG, level=Qgis.MessageLevel.Critical)
             return False
 
     # ------------------------------------------------------------------
@@ -501,7 +501,7 @@ class AutoContourGenerator:
             else:
                 message = "Contour generation failed for an unknown reason."
             if task.error_details:
-                QgsMessageLog.logMessage(task.error_details, LOG_TAG, level=Qgis.Critical)
+                QgsMessageLog.logMessage(task.error_details, LOG_TAG, level=Qgis.MessageLevel.Critical)
             self.dlg.set_progress(0, "Failed.")
             self.dlg.show_error(
                 message + "\n\nFull details were written to the QGIS Log "
@@ -548,7 +548,7 @@ class AutoContourGenerator:
             )
 
         except Exception as exc:  # noqa: BLE001
-            QgsMessageLog.logMessage(traceback.format_exc(), LOG_TAG, level=Qgis.Critical)
+            QgsMessageLog.logMessage(traceback.format_exc(), LOG_TAG, level=Qgis.MessageLevel.Critical)
             self.dlg.set_progress(0, "Failed.")
             self.dlg.show_error(str(exc))
 
@@ -603,7 +603,7 @@ class AutoContourGenerator:
         font.setFamily(s["label_font_family"])
         text_format.setFont(font)
         text_format.setSize(s["label_font_size"])
-        text_format.setSizeUnit(QgsUnitTypes.RenderPoints)
+        text_format.setSizeUnit(QgsUnitTypes.RenderUnit.RenderPoints)
         text_format.setColor(s["label_color"])
 
         if s["label_halo"]:
@@ -620,7 +620,7 @@ class AutoContourGenerator:
         pal_settings.isExpression = True
 
         pal_settings.setFormat(text_format)
-        pal_settings.placement = QgsPalLayerSettings.Curved
+        pal_settings.placement = QgsPalLayerSettings.Placement.Curved
 
         # Keep text hugging the line and upright regardless of which way
         # a given contour segment happens to be digitised.
@@ -636,7 +636,7 @@ class AutoContourGenerator:
         # screen. NOTE: repeat distance lives directly on QgsPalLayerSettings,
         # not on QgsLabelLineSettings.
         pal_settings.repeatDistance = 80
-        pal_settings.repeatDistanceUnit = QgsUnitTypes.RenderMillimeters
+        pal_settings.repeatDistanceUnit = QgsUnitTypes.RenderUnit.RenderMillimeters
 
         # Favour major-contour labels over competing layers, and make
         # sure the (unlabelled) minor contours still act as placement
@@ -659,4 +659,4 @@ class AutoContourGenerator:
 
 def _pen_style(name):
     """Map the UI's line-style combo text to a Qt.PenStyle enum value."""
-    return LINE_STYLE_MAP.get(name, Qt.SolidLine)
+    return LINE_STYLE_MAP.get(name, Qt.PenStyle.SolidLine)

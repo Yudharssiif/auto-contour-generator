@@ -2,7 +2,7 @@
 name=Auto Contour Generator
 qgisMinimumVersion=3.34
 description=Automatically generates styled major/minor contour lines from a DEM raster or an elevation point layer, with optional hillshade, slope, aspect and colour relief outputs.
-version=1.0.0
+version=1.0.1
 author=Yussuf Waridi
 email=streetmappers+qgisplugin@gmail.com
 license=GPL-2.0-or-later
