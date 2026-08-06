@@ -1,0 +1,29 @@
+[general]
+name=Auto Contour Generator
+qgisMinimumVersion=3.34
+description=Automatically generates styled major/minor contour lines from a DEM raster or an elevation point layer, with optional hillshade, slope, aspect and colour relief outputs.
+version=1.0.0
+author=Yussuf Waridi
+email=streetmappers+qgisplugin@gmail.com
+license=GPL-2.0-or-later
+
+about=Auto Contour Generator lets surveyors and GIS professionals turn a raster DEM or an elevation point layer into publication-ready contour maps in a single click. It classifies contours into Major and Minor lines, applies rule-based symbology and labelling automatically, and can optionally generate hillshade, slope, aspect and colour relief rasters. Long-running work is executed on a background QgsTask so QGIS stays responsive on large DEMs (2 GB+) and point layers (1M+ points).
+
+tracker=https://github.com/Yudharssiif/auto-contour-generator/issues
+repository=https://github.com/Yudharssiif/auto-contour-generator
+
+hasProcessingProvider=no
+
+tags=contour,dem,elevation,gdal,interpolation,tin,idw,hillshade,slope,aspect,surveying,cartography
+
+homepage=https://github.com/Yudharssiif/auto-contour-generator
+category=Plugins
+icon=icon.png
+
+experimental=False
+deprecated=False
+
+server=False
+
+# Qt6 / PyQGIS 3.34+ (Python 3.12) compatible
+supportsQt6=True

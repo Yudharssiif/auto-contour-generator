@@ -1,0 +1,5 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/plugins/auto_contour_generator">
+    <file>icon.png</file>
+</qresource>
+</RCC>

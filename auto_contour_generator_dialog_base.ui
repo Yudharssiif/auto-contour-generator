@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AutoContourGeneratorDialogBase</class>
+ <widget class="QDialog" name="AutoContourGeneratorDialogBase">
+  <property name="windowTitle">
+   <string>Auto Contour Generator</string>
+  </property>
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>560</width><height>760</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="rootLayout">
+   <item>
+    <widget class="QScrollArea" name="scrollArea">
+     <property name="widgetResizable"><bool>true</bool></property>
+     <widget class="QWidget" name="scrollAreaContents">
+      <layout class="QVBoxLayout" name="scrollLayout">
+
+       <!-- ============ INPUT ============ -->
+       <item>
+        <widget class="QGroupBox" name="groupInput">
+         <property name="title"><string>Input</string></property>
+         <layout class="QFormLayout" name="formInput">
+          <item row="0" column="0"><widget class="QLabel" name="labelInputLayer"><property name="text"><string>Input Layer:</string></property></widget></item>
+          <item row="0" column="1"><widget class="QgsMapLayerComboBox" name="cmbInputLayer"/></item>
+
+          <item row="1" column="0"><widget class="QLabel" name="labelElevField"><property name="text"><string>Elevation Field:</string></property></widget></item>
+          <item row="1" column="1"><widget class="QgsFieldComboBox" name="cmbElevationField"/></item>
+
+          <item row="2" column="0"><widget class="QLabel" name="labelInterpMethod"><property name="text"><string>Interpolation Method:</string></property></widget></item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="cmbInterpMethod">
+            <item><property name="text"><string>TIN</string></property></item>
+            <item><property name="text"><string>IDW</string></property></item>
+           </widget>
+          </item>
+
+          <item row="3" column="0"><widget class="QLabel" name="labelCellSize"><property name="text"><string>Interpolation Cell Size:</string></property></widget></item>
+          <item row="3" column="1">
+           <widget class="QDoubleSpinBox" name="spinCellSize">
+            <property name="decimals"><number>3</number></property>
+            <property name="minimum"><double>0.001</double></property>
+            <property name="maximum"><double>100000.000</double></property>
+            <property name="value"><double>1.000</double></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ============ CONTOUR SETTINGS ============ -->
+       <item>
+        <widget class="QGroupBox" name="groupContour">
+         <property name="title"><string>Contour Settings</string></property>
+         <layout class="QFormLayout" name="formContour">
+          <item row="0" column="0"><widget class="QLabel" name="labelInterval"><property name="text"><string>Contour Interval:</string></property></widget></item>
+          <item row="0" column="1">
+           <widget class="QDoubleSpinBox" name="spinContourInterval">
+            <property name="decimals"><number>3</number></property>
+            <property name="minimum"><double>0.001</double></property>
+            <property name="maximum"><double>10000.000</double></property>
+            <property name="value"><double>1.000</double></property>
+            <property name="suffix"><string> m</string></property>
+           </widget>
+          </item>
+
+          <item row="1" column="0"><widget class="QLabel" name="labelMajorInterval"><property name="text"><string>Major Contour Interval (every Nth):</string></property></widget></item>
+          <item row="1" column="1">
+           <widget class="QSpinBox" name="spinMajorInterval">
+            <property name="minimum"><number>1</number></property>
+            <property name="maximum"><number>1000</number></property>
+            <property name="value"><number>5</number></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ============ STYLING ============ -->
+       <item>
+        <widget class="QGroupBox" name="groupStyling">
+         <property name="title"><string>Styling</string></property>
+         <layout class="QGridLayout" name="gridStyling">
+
+          <item row="0" column="1"><widget class="QLabel" name="labelColMajor"><property name="text"><string>Major Contour</string></property></widget></item>
+          <item row="0" column="2"><widget class="QLabel" name="labelColMinor"><property name="text"><string>Minor Contour</string></property></widget></item>
+
+          <item row="1" column="0"><widget class="QLabel" name="labelColor"><property name="text"><string>Color:</string></property></widget></item>
+          <item row="1" column="1"><widget class="QPushButton" name="btnMajorColor"><property name="text"><string>Dark Brown</string></property></widget></item>
+          <item row="1" column="2"><widget class="QPushButton" name="btnMinorColor"><property name="text"><string>Light Brown</string></property></widget></item>
+
+          <item row="2" column="0"><widget class="QLabel" name="labelWidth"><property name="text"><string>Line width (mm):</string></property></widget></item>
+          <item row="2" column="1">
+           <widget class="QDoubleSpinBox" name="spinMajorWidth">
+            <property name="decimals"><number>2</number></property>
+            <property name="minimum"><double>0.05</double></property>
+            <property name="maximum"><double>10.00</double></property>
+            <property name="value"><double>0.70</double></property>
+           </widget>
+          </item>
+          <item row="2" column="2">
+           <widget class="QDoubleSpinBox" name="spinMinorWidth">
+            <property name="decimals"><number>2</number></property>
+            <property name="minimum"><double>0.05</double></property>
+            <property name="maximum"><double>10.00</double></property>
+            <property name="value"><double>0.20</double></property>
+           </widget>
+          </item>
+
+          <item row="3" column="0"><widget class="QLabel" name="labelStyle"><property name="text"><string>Line style:</string></property></widget></item>
+          <item row="3" column="1">
+           <widget class="QComboBox" name="cmbMajorStyle">
+            <item><property name="text"><string>Solid Line</string></property></item>
+            <item><property name="text"><string>Dash Line</string></property></item>
+            <item><property name="text"><string>Dot Line</string></property></item>
+            <item><property name="text"><string>Dash Dot Line</string></property></item>
+           </widget>
+          </item>
+          <item row="3" column="2">
+           <widget class="QComboBox" name="cmbMinorStyle">
+            <item><property name="text"><string>Solid Line</string></property></item>
+            <item><property name="text"><string>Dash Line</string></property></item>
+            <item><property name="text"><string>Dot Line</string></property></item>
+            <item><property name="text"><string>Dash Dot Line</string></property></item>
+           </widget>
+          </item>
+
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ============ LABELS ============ -->
+       <item>
+        <widget class="QGroupBox" name="groupLabels">
+         <property name="title"><string>Labels</string></property>
+         <layout class="QFormLayout" name="formLabels">
+          <item row="0" column="0" colspan="2">
+           <widget class="QCheckBox" name="chkLabelMajorOnly">
+            <property name="text"><string>Label Major Contours Only</string></property>
+            <property name="checked"><bool>true</bool></property>
+           </widget>
+          </item>
+
+          <item row="1" column="0"><widget class="QLabel" name="labelFont"><property name="text"><string>Font:</string></property></widget></item>
+          <item row="1" column="1"><widget class="QFontComboBox" name="cmbLabelFont"/></item>
+
+          <item row="2" column="0"><widget class="QLabel" name="labelFontSize"><property name="text"><string>Font Size:</string></property></widget></item>
+          <item row="2" column="1">
+           <widget class="QDoubleSpinBox" name="spinFontSize">
+            <property name="minimum"><double>4.0</double></property>
+            <property name="maximum"><double>72.0</double></property>
+            <property name="value"><double>8.0</double></property>
+           </widget>
+          </item>
+
+          <item row="3" column="0"><widget class="QLabel" name="labelFontColor"><property name="text"><string>Color:</string></property></widget></item>
+          <item row="3" column="1"><widget class="QPushButton" name="btnLabelColor"><property name="text"><string>Dark Brown</string></property></widget></item>
+
+          <item row="4" column="0" colspan="2">
+           <widget class="QCheckBox" name="chkLabelHalo">
+            <property name="text"><string>Halo (white buffer)</string></property>
+            <property name="checked"><bool>true</bool></property>
+           </widget>
+          </item>
+
+          <item row="5" column="0"><widget class="QLabel" name="labelLabelField"><property name="text"><string>Label Field:</string></property></widget></item>
+          <item row="5" column="1">
+           <widget class="QLabel" name="labelLabelFieldValue">
+            <property name="text"><string>Elevation</string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ============ ADVANCED ============ -->
+       <item>
+        <widget class="QGroupBox" name="groupAdvanced">
+         <property name="title"><string>Optional Advanced Features</string></property>
+         <layout class="QVBoxLayout" name="vboxAdvanced">
+          <item><widget class="QCheckBox" name="chkSmooth"><property name="text"><string>Smooth Contours</string></property></widget></item>
+          <item><widget class="QCheckBox" name="chkHillshade"><property name="text"><string>Generate Hillshade</string></property></widget></item>
+          <item><widget class="QCheckBox" name="chkColorRelief"><property name="text"><string>Generate Color Relief</string></property></widget></item>
+          <item><widget class="QCheckBox" name="chkSlope"><property name="text"><string>Generate Slope</string></property></widget></item>
+          <item><widget class="QCheckBox" name="chkAspect"><property name="text"><string>Generate Aspect</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ============ OUTPUT ============ -->
+       <item>
+        <widget class="QGroupBox" name="groupOutput">
+         <property name="title"><string>Output</string></property>
+         <layout class="QFormLayout" name="formOutput">
+          <item row="0" column="0"><widget class="QLabel" name="labelOutputName"><property name="text"><string>Output Layer Name:</string></property></widget></item>
+          <item row="0" column="1"><widget class="QLineEdit" name="txtOutputName"><property name="text"><string>contours</string></property></widget></item>
+
+          <item row="1" column="0"><widget class="QLabel" name="labelSaveAs"><property name="text"><string>Save As:</string></property></widget></item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="cmbSaveAs">
+            <item><property name="text"><string>Temporary Layer</string></property></item>
+            <item><property name="text"><string>GeoPackage</string></property></item>
+            <item><property name="text"><string>Shapefile</string></property></item>
+           </widget>
+          </item>
+
+          <item row="2" column="0"><widget class="QLabel" name="labelOutputPath"><property name="text"><string>Output File:</string></property></widget></item>
+          <item row="2" column="1">
+           <layout class="QHBoxLayout" name="hboxOutputPath">
+            <item><widget class="QLineEdit" name="txtOutputPath"/></item>
+            <item><widget class="QToolButton" name="btnBrowseOutput"><property name="text"><string>...</string></property></widget></item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ============ PROGRESS ============ -->
+       <item>
+        <widget class="QGroupBox" name="groupProgress">
+         <property name="title"><string>Progress</string></property>
+         <layout class="QVBoxLayout" name="vboxProgress">
+          <item><widget class="QProgressBar" name="progressBar"><property name="value"><number>0</number></property></widget></item>
+          <item><widget class="QLabel" name="labelStatus"><property name="text"><string>Ready.</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+
+      </layout>
+     </widget>
+    </widget>
+   </item>
+
+   <!-- ============ BUTTONS ============ -->
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Close</set></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="btnRun">
+     <property name="text"><string>Generate Contours</string></property>
+    </widget>
+   </item>
+
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QgsMapLayerComboBox</class>
+   <extends>QComboBox</extends>
+   <header>qgis.gui</header>
+  </customwidget>
+  <customwidget>
+   <class>QgsFieldComboBox</class>
+   <extends>QComboBox</extends>
+   <header>qgis.gui</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
